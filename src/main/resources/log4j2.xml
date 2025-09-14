@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+    <Appenders>
+        <Console name="console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d %5p [%c] %m%n" />
+        </Console>
+    </Appenders>
+    <Loggers>
+        <Logger name="java.sql" level="TRACE" additivity="false">
+            <AppenderRef ref="console" />
+        </Logger>
+        <Logger name="jdbc.resultset" level="INFO" additivity="false">
+        	<AppenderRef ref="console" />
+        </Logger>
+        
+<!-- 		<Logger name="egovframework" level="DEBUG" additivity="false"> -->
+        <Logger name="egovframeworkava" level="DEBUG" additivity="false">
+            <AppenderRef ref="console" />
+        </Logger>
+          <!-- log SQL with timing information, post execution -->
+          <!-- SQL문과 해당 SQL을 실행시키는데 수행된 시간정보(milliseconds)를 포함 -->
+<!--         <Logger name="jdbc.sqltiming" level="INFO" additivity="false"> -->
+        <Logger name="jdbc.sqltiming" level="ERROR" additivity="false">        
+            <AppenderRef ref="console" />
+        </Logger>
+<!--         <Logger name="org.springframework" level="INFO" additivity="false"> -->
+        <Logger name="org.springframework" level="INFO" additivity="false">        
+            <AppenderRef ref="console" />
+        </Logger>
+        <Root level="INFO">
+            <AppenderRef ref="console" />
+        </Root>
+    </Loggers>
+</Configuration>
